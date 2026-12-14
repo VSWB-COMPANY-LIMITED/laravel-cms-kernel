@@ -2182,53 +2182,6 @@ if (!function_exists('apps_get_provinces_districts_rawdata')) {
     }
 }
 
-if (!function_exists('apps_facebook_parse_signed_request')) {
-    /**
-     * Parse and verify a Facebook signed request.
-     *
-     * Decodes a Facebook signed request and verifies its signature using HMAC-SHA256.
-     * Returns the decoded payload if signature is valid, null otherwise.
-     *
-     * @param string $signed_request Facebook signed request string (format: encoded_sig.payload)
-     * @param string $logger Log channel name
-     * @return array|null Decoded payload data or null if signature is invalid
-     */
-    function apps_facebook_parse_signed_request($signed_request, $logger = 'daily')
-    {
-        list($encoded_sig, $payload) = explode('.', $signed_request, 2);
-
-        $secret = "85305f45d80a5322abf9dc954f52fc8e"; // Use your app secret here
-
-        // decode the data
-        $sig = apps_facebook_base64_url_decode($encoded_sig);
-        $data = json_decode(apps_facebook_base64_url_decode($payload), true);
-
-        // confirm the signature
-        $expected_sig = hash_hmac('sha256', $payload, $secret, $raw = true);
-        if ($sig !== $expected_sig) {
-            // apps_log($logger)->info('Bad Signed JSON signature!');
-            error_log('Bad Signed JSON signature!');
-            return null;
-        }
-
-        return $data;
-    }
-}
-if (!function_exists('apps_facebook_base64_url_decode')) {
-    /**
-     * Decode Facebook's URL-safe base64 encoding.
-     *
-     * Converts URL-safe base64 characters (- and _) to standard base64 characters (+ and /).
-     *
-     * @param string $input URL-safe base64 encoded string
-     * @return string Decoded string
-     */
-    function apps_facebook_base64_url_decode($input)
-    {
-        return base64_decode(strtr($input, '-_', '+/'));
-    }
-}
-
 if (!function_exists('apps_telegram_send_message')) {
     /**
      * Send a message via Telegram with default configurations.
