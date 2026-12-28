@@ -154,7 +154,7 @@ either the old complete file or the new complete file, never a truncated one.
   at the start of the next run — only files matching the tool's own temp-name pattern **and**
   older than a safety threshold are touched, so a temp file still being written by a concurrent
   run is never deleted out from under it.
-- (Same write-then-rename approach as the standalone Go CLI at `tools/gdrive-mirror-cli/`.)
+- (Same write-then-rename approach as the standalone Go CLI at `server-tools/drive-sync/tham-khao/gdrive-mirror-cli/`.)
 
 ### Google Native Export
 Google Docs/Sheets/Slides are automatically converted to Office formats:
@@ -189,7 +189,7 @@ safe before anything is written to disk:
   sanitized name alongside it — a duplicate, not data loss. Only files whose Drive name actually
   needed sanitizing are affected.
 
-(Same rules — mirrored 1:1 in a standalone, cross-platform Go CLI at `tools/gdrive-mirror-cli/`
+(Same rules — mirrored 1:1 in a standalone, cross-platform Go CLI at `server-tools/drive-sync/tham-khao/gdrive-mirror-cli/`
 for machines without PHP; see that tool's `README.md` for the full write-up.)
 
 ### Programmatic Usage

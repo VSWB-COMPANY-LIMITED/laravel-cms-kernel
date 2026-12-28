@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
  * (2026-07-19): atomicTempPath() và isOwnAtomicTempFilename(). Trước bản này, PHP ghi THẲNG
  * vào file đích (khác bản Go) — crash/mất mạng/rút ổ giữa chừng để lộ 1 file CỤT ngay tại path
  * thật cho tới lần sync kế tiếp mới tự chữa. Xem docblock đầu GDriveMirrorSync.php mục 3/4 và
- * `tools/gdrive-mirror-cli/internal/mirror/download.go::tempDownloadPath()` (bản Go tương ứng).
+ * `server-tools/drive-sync/tham-khao/gdrive-mirror-cli/internal/mirror/download.go::tempDownloadPath()` (bản Go tương ứng).
  *
  * Pure/static (không đụng $this/facade) nên test không cần boot Laravel — cùng convention
  * GDriveErrorClassificationTest.php / GDriveLocalPathTest.php. Phần I/O thật (mở file tạm,

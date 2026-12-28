@@ -7,7 +7,7 @@ use PHPUnit\Framework\TestCase;
 
 /**
  * Bảo vệ 3 helper tên-file-an-toàn thêm vào GDriveMirrorSync trong audit C1-C5/L1-L3
- * (2026-07-19) — port 1:1 từ `tools/gdrive-mirror-cli/internal/localpath/localpath.go` (đã có
+ * (2026-07-19) — port 1:1 từ `server-tools/drive-sync/tham-khao/gdrive-mirror-cli/internal/localpath/localpath.go` (đã có
  * bộ test Go tương ứng `localpath_test.go`). Pure/static (không đụng $this/facade) nên test
  * không cần boot Laravel — cùng convention GDriveErrorClassificationTest.php.
  *

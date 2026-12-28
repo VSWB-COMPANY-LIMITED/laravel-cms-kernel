@@ -1,9 +1,8 @@
 # Quy ước làm việc cho agent — `dev-extensions/kernel`
 
 ## Nhánh
-- **Mọi điều chỉnh làm trên `v7.x`.** Chỉ merge sang `main` **sau khi test chạy pass**: PHP
-  `vendor/bin/phpunit`, Go `cd tools/gdrive-mirror-cli && go vet ./... && go test ./...`. `main` không nhận
-  commit trực tiếp.
+- **Mọi điều chỉnh làm trên `v7.x`.** Chỉ merge sang `main` **sau khi test chạy pass**: `vendor/bin/phpunit`.
+  `main` không nhận commit trực tiếp.
 - **Dòng v6** (`lte.6x`, `lte.6x-is_dev`, `lte.6x-is_platform`): phục vụ nền tảng cũ (PHP 7.4, CMS ≤ 6.x),
   lịch sử git riêng.
   - **Không merge v7 ↔ v6.**

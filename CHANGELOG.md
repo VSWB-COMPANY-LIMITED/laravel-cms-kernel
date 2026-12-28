@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Moved
+- **[28/12/2026] `tools/gdrive-mirror-cli` (Go) chuyển sang repo `server-tools`, thư mục `drive-sync/tham-khao/gdrive-mirror-cli`.**
+  App ngừng vận hành, giữ để tham khảo; đồng bộ Google Drive ⇄ OneDrive nay do `drive-sync/drive-bisync.sh` chạy trên server.
+  Lệnh PHP `gdrive:mirror:sync` không phụ thuộc app và giữ nguyên. File build sẵn nằm trong lịch sử git, commit `97ff9c2`.
+
 ### Added
 - **[30/10/2026] `apps_telegram_send_message()` ghi `[Telegram::Sent]` kèm `message_id`.**
   Trước đây hàm `return` thẳng kết quả mà không ghi gì ⇒ **không có bằng chứng tin đã gửi ở bất kỳ

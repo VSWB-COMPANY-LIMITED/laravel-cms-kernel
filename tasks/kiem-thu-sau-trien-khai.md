@@ -30,7 +30,7 @@ Mô tả chi tiết từng bản sửa nằm ở `CHANGELOG.md` (mục 29/10/202
 | A7 | `apps_env()` thay `env()` lúc chạy | Bật `php artisan config:cache` rồi kiểm: log level đúng `APP_LOG_LEVEL`; `apps_pull_login` gọi đúng `APP_URL` (staging không gọi sang production); vtiger login có URL; Telegram đúng `chat_id`/`thread_id`/token. **Cần `config:clear` + `config:cache` lại sau khi cập nhật gói** để giá trị mới được chụp |
 | A8 | `array_merge` thay spread `...` | Ghi 1 lead thành công ⇒ kết quả trả về vẫn có đủ `workbookId/sheetId/sheetName/updates`. App chạy PHP 8.0: trước đây lượt ghi thành công lại báo lỗi (có thể ghi trùng khi thử lại), nay hết |
 | A9 | `GDriveMirrorSync::looksLikeDriveId` | Chạy với tên thư mục một cấp dài có dấu cách ⇒ được xử lý như đường dẫn, không như ID. `phpunit tests/Unit/GDriveDriveIdDetectionTest.php` |
-| A10 | Go CLI: token `--incremental` lấy trước khi liệt kê | Với `--incremental`: sửa 1 file trên Drive **trong lúc** lần chạy đầu đang liệt kê ⇒ lần chạy sau phải tải file đó. `go test ./...` trong `tools/gdrive-mirror-cli` |
+| A10 | Go CLI: token `--incremental` lấy trước khi liệt kê | Với `--incremental`: sửa 1 file trên Drive **trong lúc** lần chạy đầu đang liệt kê ⇒ lần chạy sau phải tải file đó. `go test ./...` trong `server-tools/drive-sync/tham-khao/gdrive-mirror-cli` |
 | A11 | Go CLI: `--path D:\x` (dấu cách) | Chạy với dạng có dấu cách ⇒ không còn bị coi là folder ID. Dùng binary mới trong `dist/`; `gdrive-mirror.exe` ở gốc thư mục tool **chưa** cập nhật, nên copy lại từ `dist/` nếu máy vận hành dùng bản đó |
 
 **Chung:**

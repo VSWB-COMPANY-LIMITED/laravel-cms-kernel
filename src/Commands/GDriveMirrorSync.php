@@ -454,7 +454,7 @@ class GDriveMirrorSync extends Command
 
     /**
      * ── Name-safety constants (C1-C5/L1-L3 audit, 2026-07-19) ──────────────────────────────
-     * Port 1:1 từ tools/gdrive-mirror-cli/internal/localpath/localpath.go — xem docblock các
+     * Port 1:1 từ server-tools/drive-sync/tham-khao/gdrive-mirror-cli/internal/localpath/localpath.go — xem docblock các
      * hàm sanitizeNameComponent()/truncateNameComponent()/safeJoinLocalPath() bên dưới.
      */
 
@@ -1573,7 +1573,7 @@ class GDriveMirrorSync extends Command
 
     /**
      * Làm cho $name AN TOÀN khi dùng làm 1 PATH COMPONENT ĐƠN (không tự chứa dấu phân cách thư
-     * mục). Port 1:1 `localpath.SanitizeComponent()` bản Go (tools/gdrive-mirror-cli/internal/
+     * mục). Port 1:1 `localpath.SanitizeComponent()` bản Go (server-tools/drive-sync/tham-khao/gdrive-mirror-cli/internal/
      * localpath/localpath.go) — xem docblock ở đó cho lý do đầy đủ. Pure/static, không I/O.
      *
      *  1. Thay ký tự control và bất kỳ ký tự nào trong `< > : " | ? * \ /` bằng `_` (L2).
@@ -2141,7 +2141,7 @@ class GDriveMirrorSync extends Command
     /**
      * ── Atomic write helpers (2026-07-19) ───────────────────────────────────────────────────
      * Write-then-rename cho MỌI đường ghi nội dung file mirror — xem docblock đầu file mục 3/4.
-     * Port cùng tinh thần `tempDownloadPath()`/`downloadItem()` bản Go (tools/gdrive-mirror-cli/
+     * Port cùng tinh thần `tempDownloadPath()`/`downloadItem()` bản Go (server-tools/drive-sync/tham-khao/gdrive-mirror-cli/
      * internal/mirror/download.go), khác ở chỗ PHP dùng callback cho phần "đổ nội dung" vì 2
      * điểm gọi (streamDownloadViaApi() và nhánh stream_copy_to_stream() thường) có cách ghi
      * khác nhau (fwrite theo chunk thủ công vs stream_copy_to_stream) nhưng cả hai cần chung 1

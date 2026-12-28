@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
  * Bảo vệ GDriveMirrorSync::resolveSiblingNames() — dedup tên CHUNG 1 namespace file+folder cho
  * TOÀN BỘ con TRỰC TIẾP của 1 folder cha, quyết định theo Drive file ID TĂNG DẦN (audit C1-C5/
  * L1-L3, 2026-07-19). Port 1:1 `resolveSiblingNames()`/`disambiguate()` bản Go
- * (tools/gdrive-mirror-cli/internal/mirror/list.go, list_test.go). Pure/static → không cần Drive
+ * (server-tools/drive-sync/tham-khao/gdrive-mirror-cli/internal/mirror/list.go, list_test.go). Pure/static → không cần Drive
  * API thật hay boot Laravel.
  *
  * Mỗi test PHẢI ĐỎ nếu revert fix (RULE #0.0):
